@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EduCare EWS — Early Warning System (Faculty Support Portal)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="assets/css/prototype.css" />
+</head>
+<body class="app-body">
+  <div class="app-shell">
+
+    <!-- Sidebar Navigation (5 Working Frontend Views) -->
+    <aside class="app-sidebar" id="appSidebar">
+      <div class="app-logo">
+        <div class="app-logo-mark">EW</div>
+        <div>
+          <div style="font-size:16px;font-weight:800;">EduCare EWS</div>
+          <div style="font-size:11.5px;color:var(--sky-200);">Faculty Support Portal</div>
+        </div>
+      </div>
+
+      <nav class="app-nav" aria-label="Application Pages">
+        <button type="button" class="nav-item active" data-view="dashboard">
+          <span class="nav-left"><span>1. Faculty Dashboard</span></span>
+        </button>
+        <button type="button" class="nav-item" data-view="records">
+          <span class="nav-left"><span>2. Student Records</span></span>
+        </button>
+        <button type="button" class="nav-item" data-view="details">
+          <span class="nav-left"><span>3. Student Details</span></span>
+        </button>
+        <button type="button" class="nav-item" data-view="alerts">
+          <span class="nav-left"><span>4. Warning Alerts</span></span>
+          <span class="nav-badge" id="sidebarAlertCount">3</span>
+        </button>
+        <button type="button" class="nav-item" data-view="followup">
+          <span class="nav-left"><span>5. Support &amp; Follow-up</span></span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="sidebar-note">
+          <strong style="color:var(--sky-200);display:block;margin-bottom:4px;">Track 02 • Early Warning System</strong>
+          Runs locally with demonstration student data. No external database required.
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="app-main">
+      <header class="app-topbar">
+        <div class="topbar-left">
+          <button type="button" class="mobile-menu-btn" id="mobileMenuBtn">Menu ☰</button>
+          <h1 class="topbar-title" id="topbarPageTitle">Faculty Dashboard</h1>
+          <span class="prototype-pill">Prototype • Fictional Demo Data</span>
+        </div>
+        <div class="topbar-right">
+          <button type="button" class="btn-outline" id="btnResetDemo">Reset Demo Data</button>
+          <button type="button" class="btn-primary" onclick="document.querySelector('[data-view=alerts]').click()">View Warning Alerts</button>
+        </div>
+      </header>
+
+      <main class="app-content">
+        <!-- Guardrail Notice -->
+        <div class="guardrail-banner">
+          <span><strong>Human Review First:</strong> Early warning indicators highlight possible academic or support needs for advisor care — never a confirmed diagnosis or automatic punitive action.</span>
+          <span style="font-size:12px;font-weight:700;color:var(--sky-700);">Authorized Faculty View (Demo)</span>
+        </div>
+
+        <!-- ============================================================
+             PAGE 1: FACULTY DASHBOARD
+             ============================================================ -->
+        <section class="page-section active" id="view-dashboard">
+          <div class="kpi-grid">
+            <div class="kpi-card">
+              <div class="kpi-label">Total Sample Students</div>
+              <div class="kpi-value" id="kpiTotal">12</div>
+              <div class="kpi-sub">Fictional demo cohort</div>
+            </div>
+            <div class="kpi-card" style="border-top:4px solid var(--risk-low-dot);">
+              <div class="kpi-label" style="color:var(--risk-low-text);">Low Risk</div>
+              <div class="kpi-value" id="kpiLow" style="color:var(--risk-low-text);">5</div>
+              <div class="kpi-sub">Regular monitoring</div>
+            </div>
+            <div class="kpi-card" style="border-top:4px solid var(--risk-med-dot);">
+              <div class="kpi-label" style="color:var(--risk-med-text);">Medium Risk</div>
+              <div class="kpi-value" id="kpiMedium" style="color:var(--risk-med-text);">4</div>
+              <div class="kpi-sub">Faculty review suggested</div>
+            </div>
+            <div class="kpi-card" style="border-top:4px solid var(--risk-high-dot);">
+              <div class="kpi-label" style="color:var(--risk-high-text);">High Risk</div>
+              <div class="kpi-value" id="kpiHigh" style="color:var(--risk-high-text);">3</div>
+              <div class="kpi-sub">Prioritize human support</div>
+            </div>
+            <div class="kpi-card" style="border-top:4px solid var(--sky-500);">
+              <div class="kpi-label" style="color:var(--sky-700);">Active Support</div>
+              <div class="kpi-value" id="kpiSupport" style="color:var(--sky-700);">7</div>
+              <div class="kpi-sub">In review or guidance</div>
+            </div>
+          </div>
+
+          <div class="panel-card">
+            <div class="panel-head" style="margin-bottom:6px;">
+              <h2 class="panel-title">Cohort Risk Distribution</h2>
+              <span style="font-size:12.5px;color:var(--slate-500);">Decision-support distribution across fictional sample records</span>
+            </div>
+            <div class="risk-bar-track">
+              <div class="risk-bar-seg low" id="barLow" style="width:41.7%;"></div>
+              <div class="risk-bar-seg medium" id="barMedium" style="width:33.3%;"></div>
+              <div class="risk-bar-seg high" id="barHigh" style="width:25%;"></div>
+            </div>
+            <div style="display:flex;gap:18px;font-size:12.5px;color:var(--slate-600);flex-wrap:wrap;">
+              <span><strong style="color:var(--risk-low-text);">● Low Risk:</strong> No major warning indicators</span>
+              <span><strong style="color:var(--risk-med-text);">● Medium Risk:</strong> Some indicators observed</span>
+              <span><strong style="color:var(--risk-high-text);">● High Risk:</strong> Multiple indicators observed</span>
+            </div>
+          </div>
+
+          <div class="dash-two-col">
+            <div class="panel-card">
+              <div class="panel-head">
+                <h2 class="panel-title">Students Flagged for Review</h2>
+                <button type="button" class="btn-outline" onclick="document.querySelector('[data-view=records]').click()">View All Records →</button>
+              </div>
+              <div class="table-scroll">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Student</th>
+                      <th>Attendance</th>
+                      <th>Perf.</th>
+                      <th>Risk</th>
+                      <th>Support Status</th>
+                      <th>Action</th>
+                    </tr>
+                  </thead>
+                  <tbody id="dashPriorityBody"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="panel-card">
+              <div class="panel-head">
+                <h2 class="panel-title">Recent Warning Notifications</h2>
+                <button type="button" class="btn-outline" onclick="document.querySelector('[data-view=alerts]').click()">All Alerts →</button>
+              </div>
+              <div class="alerts-grid" id="dashAlertsFeed"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============================================================
+             PAGE 2: STUDENT RECORDS
+             ============================================================ -->
+        <section class="page-section" id="view-records">
+          <div class="panel-card">
+            <div class="filter-toolbar">
+              <input type="text" id="recordsSearchInput" class="search-input" placeholder="Search by student name, ID, or program..." />
+              <div class="filter-pills">
+                <button type="button" class="filter-pill active js-risk-filter" data-risk="all">All Levels</button>
+                <button type="button" class="filter-pill js-risk-filter" data-risk="high">High Risk</button>
+                <button type="button" class="filter-pill js-risk-filter" data-risk="medium">Medium Risk</button>
+                <button type="button" class="filter-pill js-risk-filter" data-risk="low">Low Risk</button>
+              </div>
+            </div>
+            <div id="recordsResultCount" style="font-size:12.5px;color:var(--slate-500);margin-top:12px;"></div>
+          </div>
+
+          <div class="panel-card" style="padding:14px;">
+            <div class="table-scroll">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Student (Fictional)</th>
+                    <th>Attendance %</th>
+                    <th>Academic Performance</th>
+                    <th>Assignment Status</th>
+                    <th>Risk Category</th>
+                    <th>Support Status</th>
+                    <th>Details</th>
+                  </tr>
+                </thead>
+                <tbody id="recordsTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============================================================
+             PAGE 3: STUDENT DETAILS
+             ============================================================ -->
+        <section class="page-section" id="view-details">
+          <div class="panel-card">
+            <div class="panel-head" style="margin-bottom:0;">
+              <div>
+                <h2 class="panel-title" id="detName" style="font-size:22px;">Aarav Mehta</h2>
+                <div id="detMeta" style="font-size:13.5px;color:var(--slate-500);margin-top:4px;"></div>
+                <div id="detRiskWrap" style="margin-top:10px;"></div>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:6px;min-width:250px;">
+                <label for="detailStudentSelect" style="font-size:12px;font-weight:700;color:var(--slate-600);">Inspect Another Sample Student</label>
+                <select id="detailStudentSelect" class="form-control"></select>
+              </div>
+            </div>
+          </div>
+
+          <div class="details-grid">
+            <div style="display:grid;gap:20px;">
+              <div class="panel-card">
+                <div class="panel-head">
+                  <h3 class="panel-title">Academic &amp; Engagement Indicators</h3>
+                  <span id="detLastUpdated" style="font-size:12px;color:var(--slate-500);"></span>
+                </div>
+
+                <div class="indicator-bars">
+                  <div>
+                    <div class="ind-row-head"><span>Attendance</span><span id="detAttVal"></span></div>
+                    <div class="ind-track"><div class="ind-fill" id="detAttBar"></div></div>
+                  </div>
+                  <div>
+                    <div class="ind-row-head"><span>Academic Performance</span><span id="detPerfVal"></span></div>
+                    <div class="ind-track"><div class="ind-fill" id="detPerfBar" style="background:linear-gradient(90deg,var(--orange-400),var(--orange-500));"></div></div>
+                  </div>
+                  <div>
+                    <div class="ind-row-head"><span>Assignments Completed</span><span id="detAssignVal"></span></div>
+                    <div class="ind-track"><div class="ind-fill" id="detAssignBar"></div></div>
+                  </div>
+                  <div>
+                    <div class="ind-row-head"><span>Class &amp; LMS Engagement</span><span id="detEngVal"></span></div>
+                    <div class="ind-track"><div class="ind-fill" id="detEngBar"></div></div>
+                  </div>
+                </div>
+
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px;">
+                  <div style="padding:12px;border-radius:12px;background:var(--sky-50);border:1px solid var(--sky-200);">
+                    <div style="font-size:11.5px;font-weight:800;color:var(--sky-700);margin-bottom:4px;">6-WEEK ATTENDANCE TREND</div>
+                    <div id="detAttSpark"></div>
+                  </div>
+                  <div style="padding:12px;border-radius:12px;background:var(--orange-50);border:1px solid var(--orange-300);">
+                    <div style="font-size:11.5px;font-weight:800;color:var(--orange-600);margin-bottom:4px;">6-WEEK PERFORMANCE TREND</div>
+                    <div id="detPerfSpark"></div>
+                  </div>
+                </div>
+
+                <div style="margin-top:14px;padding:12px 14px;border-radius:12px;background:var(--slate-50);border:1px solid var(--slate-200);font-size:13px;">
+                  <strong>Voluntary Student Support Request:</strong> <span id="detSupportReq"></span>
+                </div>
+              </div>
+
+              <div class="panel-card">
+                <h3 class="panel-title" style="margin-bottom:10px;">Why This Record Was Flagged (Warning Explanations)</h3>
+                <ul id="detWarningReasons" style="margin:0;padding-left:20px;color:var(--slate-700);font-size:14px;"></ul>
+              </div>
+            </div>
+
+            <div style="display:grid;gap:20px;align-content:start;">
+              <div class="panel-card">
+                <h3 class="panel-title" style="margin-bottom:12px;">Update Support Status</h3>
+                <form id="updateSupportForm" style="display:grid;gap:12px;">
+                  <div>
+                    <label for="detStatusSelect" style="display:block;font-size:12.5px;font-weight:700;color:var(--slate-600);margin-bottom:5px;">Current Support Stage</label>
+                    <select id="detStatusSelect" class="form-control"></select>
+                  </div>
+                  <div>
+                    <label for="detNewNote" style="display:block;font-size:12.5px;font-weight:700;color:var(--slate-600);margin-bottom:5px;">Faculty / Counselor Guidance Note</label>
+                    <textarea id="detNewNote" rows="3" class="form-control" placeholder="e.g., Scheduled supportive advising call and shared tutoring hours..."></textarea>
+                  </div>
+                  <button type="submit" class="btn-primary" style="padding:11px 16px;">Save Support Status &amp; Note</button>
+                </form>
+              </div>
+
+              <div class="panel-card">
+                <h3 class="panel-title" style="margin-bottom:12px;">Support &amp; Follow-up Log</h3>
+                <div id="detNotesList" style="display:grid;gap:10px;"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============================================================
+             PAGE 4: WARNING ALERTS
+             ============================================================ -->
+        <section class="page-section" id="view-alerts">
+          <div class="panel-card">
+            <div class="filter-toolbar">
+              <div>
+                <h2 class="panel-title">Warning Notifications Center</h2>
+                <div style="font-size:13px;color:var(--slate-500);">Actionable alerts routed to authorized faculty advisors and counselors</div>
+              </div>
+              <div class="filter-pills">
+                <button type="button" class="filter-pill active js-alert-filter" data-filter="all">All Alerts</button>
+                <button type="button" class="filter-pill js-alert-filter" data-filter="unread">Needs Review</button>
+                <button type="button" class="filter-pill js-alert-filter" data-filter="high">High Priority</button>
+                <button type="button" class="filter-pill js-alert-filter" data-filter="medium">Medium Priority</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="alerts-grid" id="alertsListContainer"></div>
+        </section>
+
+        <!-- ============================================================
+             PAGE 5: SUPPORT AND FOLLOW-UP
+             ============================================================ -->
+        <section class="page-section" id="view-followup">
+          <div class="panel-card">
+            <h2 class="panel-title">Student Support &amp; Follow-up Tracker</h2>
+            <p style="margin:6px 0 0;font-size:13.5px;color:var(--slate-600);">
+              Track ongoing outreach, active academic guidance plans, and resolved student follow-ups. Click <strong>Update</strong> on any card to adjust status or record a check-in note.
+            </p>
+          </div>
+
+          <div class="followup-grid">
+            <div class="followup-col">
+              <div style="font-size:13px;font-weight:800;color:var(--orange-600);text-transform:uppercase;">1. Pending Review / Outreach Sent</div>
+              <div id="colPending" style="display:grid;gap:10px;"></div>
+            </div>
+            <div class="followup-col" style="background:var(--sky-50);border:1px solid var(--sky-200);">
+              <div style="font-size:13px;font-weight:800;color:var(--sky-700);text-transform:uppercase;">2. Guidance Active / Support Plan</div>
+              <div id="colActive" style="display:grid;gap:10px;"></div>
+            </div>
+            <div class="followup-col" style="background:var(--risk-low-bg);border:1px solid var(--risk-low-border);">
+              <div style="font-size:13px;font-weight:800;color:var(--risk-low-text);text-transform:uppercase;">3. Resolved &amp; Back on Track</div>
+              <div id="colResolved" style="display:grid;gap:10px;"></div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <div class="toast" id="appToast" role="status" aria-live="polite"></div>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/prototype.js"></script>
+</body>
+</html>
