@@ -14,3 +14,10 @@ build/
 *.log
 .DS_Store
 Thumbs.db
+
+# Unrelated local files kept outside the Aero Navigator repo
+.sf/
+assets/
+Early_Warning_System_*
+/index.html
+/styles.css
